@@ -1,10 +1,10 @@
 # Configurable Fire
 This mod adds configurability to Fires.
 
-### Current Version - 0.1.4
+### Current Version - 0.2.0
 
 ## Specifications
-* Fires supported - FirePit, Bonfire Hearth, Standing Torches (Wood, Iron and Green), Sconce and Brazier.
+* Fires supported - FirePit, Bonfire, Hearth, Standing Torches (Wood, Iron, Green and Blue), Sconce, Brazier and Hot Tub.
 * Configure Max and Start Count, Type and Burn Duration of Fuel for Fires.
 * Disable the need to use Fuels.
 * Drop unused fuel on break, will only drop over the start fuel value.
@@ -15,7 +15,7 @@ This mod adds configurability to Fires.
 # Vortex on Nexus
 - https://www.nexusmods.com/valheim/mods/561
 # Manual
-1. Install BepInEx
+1. Install BepInExPack Valheim 5.4.2333 or newer.
 2. Unzip `ConfigurableFire.zip`
 3. Copy `ConfigurableFire.dll` to `Valheim\BepInEx\plugins`
 
@@ -24,7 +24,7 @@ This mod adds configurability to Fires.
 * Or additionally download add the .cfg to `.\BepInEx\config\goonlou.ConfigurableFire.cfg`.  
 
 ~~~ini
-## Settings file was created by plugin Configurable Fire v0.1.2
+## Settings file was created by plugin Configurable Fire v0.2.0
 ## Plugin GUID: goonlou.ConfigurableFire
 
 [00_General]
@@ -269,9 +269,64 @@ brazier_StartFuel = 1
 # Setting type: Single
 # Default value: 20000
 brazier_FuelTimeToBurn = 20000
+
+[09_blue_torch]
+
+## Allow Standing Blue Torch to burn without fuel
+# Setting type: Boolean
+# Default value: false
+blue_torch_NoFuel = false
+
+## Fuel type for Standing Blue Torch. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table
+# Setting type: String
+# Default value: GreydwarfEye
+blue_torch_FuelType = GreydwarfEye
+
+## Maximum fuel level for Standing Blue Torch
+# Setting type: Single
+# Default value: 6
+blue_torch_MaxFuel = 6
+
+## Start fuel level for Standing Blue Torch
+# Setting type: Single
+# Default value: 2
+blue_torch_StartFuel = 2
+
+## Time for Standing Blue Torch to burn 1 fuel (sec)
+# Setting type: Single
+# Default value: 20000
+blue_torch_FuelTimeToBurn = 20000
+
+[10_hot_tub]
+
+## Allow Hot Tub to burn without fuel
+# Setting type: Boolean
+# Default value: false
+hot_tub_NoFuel = false
+
+## Fuel type for Hot Tub. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table
+# Setting type: String
+# Default value: Wood
+hot_tub_FuelType = Wood
+
+## Maximum fuel level for Hot Tub
+# Setting type: Single
+# Default value: 10
+hot_tub_MaxFuel = 10
+
+## Start fuel level for Hot Tub
+# Setting type: Single
+# Default value: 1
+hot_tub_StartFuel = 1
+
+## Time for Hot Tub to burn 1 fuel (sec)
+# Setting type: Single
+# Default value: 5000
+hot_tub_FuelTimeToBurn = 5000
 ~~~
 
 ## Changelog
+* v0.2.0: Updated for BepInExPack Valheim 5.4.2333, added newer fire profiles and removed the old Windows-only process gate.
 * v0.1.4: Fixed issues where fires would revert back to initial load state and NoFuel fires would burn out.
 * v0.1.3: Fuel Dropping and extinguishableFires false bugs
 * v0.1.2: Drop fuel and minor bug fixes
