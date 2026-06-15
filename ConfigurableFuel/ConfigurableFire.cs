@@ -6,8 +6,7 @@ using UnityEngine;
 
 namespace ConfigurableFire
 {
-    [BepInPlugin("goonlou.ConfigurableFire", "Configurable Fire", "0.1.3")]
-    [BepInProcess("valheim.exe")]
+    [BepInPlugin("goonlou.ConfigurableFire", "Configurable Fire", "0.2.0")]
     public class ConfigurableFire : BaseUnityPlugin
     {
         private static ConfigurableFire context;
@@ -31,55 +30,21 @@ namespace ConfigurableFire
             modEnabled = Config.Bind<bool>("00_General", "Enabled", true, "Enable this mod");
             if (!modEnabled.Value) return;
 
-            Config.Bind<bool>("01_fire_pit", "fire_pit_NoFuel", false, "Allow Fire Pit to burn without fuel");
-            Config.Bind<string>("01_fire_pit", "fire_pit_FuelType", "Wood", "Fuel type for Fire Pit. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("01_fire_pit", "fire_pit_MaxFuel", 10f, "Maximum fuel level for Fire Pit");
-            Config.Bind<float>("01_fire_pit", "fire_pit_StartFuel", 1f, "Start fuel level for Fire Pit");
-            Config.Bind<float>("01_fire_pit", "fire_pit_FuelTimeToBurn", 5000f, "Time for Fire Pit to burn 1 fuel (sec)");
-
-            Config.Bind<bool>("02_bonfire", "bonfire_NoFuel", false, "Allow Bonfire to burn without fuel");
-            Config.Bind<string>("02_bonfire", "bonfire_FuelType", "Wood", "Fuel type for Bonfire. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("02_bonfire", "bonfire_MaxFuel", 10f, "Maximum fuel level for Bonfire");
-            Config.Bind<float>("02_bonfire", "bonfire_StartFuel", 0f, "Start fuel level for Bonfire");
-            Config.Bind<float>("02_bonfire", "bonfire_FuelTimeToBurn", 5000f, "Time for Bonfire to burn 1 fuel (sec)");
-
-            Config.Bind<bool>("03_hearth", "hearth_NoFuel", false, "Allow Hearth to burn without fuel");
-            Config.Bind<string>("03_hearth", "hearth_FuelType", "Wood", "Fuel type for Hearth. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("03_hearth", "hearth_MaxFuel", 20f, "Maximum fuel level for Hearth");
-            Config.Bind<float>("03_hearth", "hearth_StartFuel", 0f, "Start fuel level for Hearth");
-            Config.Bind<float>("03_hearth", "hearth_FuelTimeToBurn", 5000f, "Time for Hearth to burn 1 fuel (sec)");
-
-            Config.Bind<bool>("04_wood_torch", "wood_torch_NoFuel", false, "Allow Standing Wood Torch to burn without fuel");
-            Config.Bind<string>("04_wood_torch", "wood_torch_FuelType", "Resin", "Fuel type for Standing Wood Torch. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("04_wood_torch", "wood_torch_MaxFuel", 4f, "Maximum fuel level for Standing Wood Torch");
-            Config.Bind<float>("04_wood_torch", "wood_torch_StartFuel", 2f, "Start fuel level for Standing Wood Torch");
-            Config.Bind<float>("04_wood_torch", "wood_torch_FuelTimeToBurn", 10000f, "Time for Standing Wood Torch to burn 1 fuel (sec)");
-
-            Config.Bind<bool>("05_iron_torch", "iron_torch_NoFuel", false, "Allow Standing Iron Torch to burn without fuel");
-            Config.Bind<string>("05_iron_torch", "iron_torch_FuelType", "Resin", "Fuel type for Standing Iron Torch pit. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("05_iron_torch", "iron_torch_MaxFuel", 6f, "Maximum fuel level for Standing Iron Torch pit");
-            Config.Bind<float>("05_iron_torch", "iron_torch_StartFuel", 2f, "Start fuel level for Standing Iron Torch pit");
-            Config.Bind<float>("05_iron_torch", "iron_torch_FuelTimeToBurn", 20000f, "Time for Standing Iron Torch pit to burn 1 fuel (sec)");
-
-            Config.Bind<bool>("06_green_torch", "green_torch_NoFuel", false, "Allow Standing Green Torch to burn without fuel");
-            Config.Bind<string>("06_green_torch", "green_torch_FuelType", "Guck", "Fuel type for Standing Green Torch. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("06_green_torch", "green_torch_MaxFuel", 6f, "Maximum fuel level for Standing Green Torch");
-            Config.Bind<float>("06_green_torch", "green_torch_StartFuel", 2f, "Start fuel level for Standing Green Torch");
-            Config.Bind<float>("06_green_torch", "green_torch_FuelTimeToBurn", 20000f, "Time for Standing Green Torch to burn 1 fuel (sec)");
-
-            Config.Bind<bool>("07_sconce", "sconce_NoFuel", false, "Allow Sconce to burn without fuel");
-            Config.Bind<string>("07_sconce", "sconce_FuelType", "Resin", "Fuel type for Sconce. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("07_sconce", "sconce_MaxFuel", 6f, "Maximum fuel level for Sconce");
-            Config.Bind<float>("07_sconce", "sconce_StartFuel", 2f, "Start fuel level for Sconce");
-            Config.Bind<float>("07_sconce", "sconce_FuelTimeToBurn", 20000f, "Time for Sconce to burn 1 fuel (sec)");
-
-            Config.Bind<bool>("08_brazier", "brazier_NoFuel", false, "Allow Brazier to burn without fuel");
-            Config.Bind<string>("08_brazier", "brazier_FuelType", "Coal", "Fuel type for Brazier. Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
-            Config.Bind<float>("08_brazier", "brazier_MaxFuel", 5f, "Maximum fuel level for Brazier");
-            Config.Bind<float>("08_brazier", "brazier_StartFuel", 1f, "Start fuel level for Brazier");
-            Config.Bind<float>("08_brazier", "brazier_FuelTimeToBurn", 20000f, "Time for Brazier to burn 1 fuel (sec)");
+            foreach (FireConfigProfile profile in FireConfigProfile.Profiles)
+            {
+                BindFireProfile(profile);
+            }
 
             Harmony.CreateAndPatchAll(Assembly.GetExecutingAssembly(), null);
+        }
+
+        private void BindFireProfile(FireConfigProfile profile)
+        {
+            Config.Bind<bool>(profile.Section, profile.NoFuelKey, false, "Allow " + profile.DisplayName + " to burn without fuel");
+            Config.Bind<string>(profile.Section, profile.FuelTypeKey, profile.DefaultFuel, "Fuel type for " + profile.DisplayName + ". Swap with any Prefab Name https://github.com/Valheim-Modding/Wiki/wiki/ObjectDB-Table");
+            Config.Bind<float>(profile.Section, profile.MaxFuelKey, profile.DefaultMaxFuel, "Maximum fuel level for " + profile.DisplayName);
+            Config.Bind<float>(profile.Section, profile.StartFuelKey, profile.DefaultStartFuel, "Start fuel level for " + profile.DisplayName);
+            Config.Bind<float>(profile.Section, profile.FuelTimeToBurnKey, profile.DefaultFuelTimeToBurn, "Time for " + profile.DisplayName + " to burn 1 fuel (sec)");
         }
 
         private void Update()
@@ -90,22 +55,11 @@ namespace ConfigurableFire
             {
                 try
                 {
-                    ConfigureFuelComponent configureFuelComponent = null;
                     GameObject hoverObj = Player.m_localPlayer.GetHoverObject();
-                    if (hoverObj.GetComponent<ConfigureFuelComponent>() != null)
+                    ConfigureFuelComponent configureFuelComponent;
+                    if (!TryGetConfigureFuelComponent(hoverObj, out configureFuelComponent))
                     {
-                        configureFuelComponent = hoverObj.GetComponent<ConfigureFuelComponent>();
-                    } 
-                    else
-                    {
-                        while (hoverObj.transform.parent != null)
-                        {
-                            hoverObj = hoverObj.transform.parent.gameObject;
-                            if (hoverObj.GetComponent<ConfigureFuelComponent>() != null)
-                            {
-                                configureFuelComponent = hoverObj.GetComponent<ConfigureFuelComponent>();
-                            }
-                        }
+                        return;
                     }
 
                     if (configureFuelComponent.GetCurrentFuel() <= 0f)
@@ -115,7 +69,7 @@ namespace ConfigurableFire
                     else
                     {
                         configureFuelComponent.SetToggledOn(!configureFuelComponent.GetToggledOn());                        
-                        ((ZSyncAnimation)typeof(Player).GetField("m_zanim", BindingFlags.NonPublic | BindingFlags.Instance).GetValue(Player.m_localPlayer)).SetTrigger("interact");
+                        TriggerInteractAnimation(Player.m_localPlayer);
                     }
 
                     ZNetView m_nview = configureFuelComponent.gameObject.GetComponent<ZNetView>();
@@ -123,6 +77,39 @@ namespace ConfigurableFire
                 } catch { 
                     //Do Nothing
                 }
+            }
+        }
+
+        private static bool TryGetConfigureFuelComponent(GameObject hoverObj, out ConfigureFuelComponent configureFuelComponent)
+        {
+            configureFuelComponent = null;
+            while (hoverObj != null)
+            {
+                configureFuelComponent = hoverObj.GetComponent<ConfigureFuelComponent>();
+                if (configureFuelComponent != null)
+                {
+                    return true;
+                }
+
+                Transform parent = hoverObj.transform.parent;
+                hoverObj = parent == null ? null : parent.gameObject;
+            }
+
+            return false;
+        }
+
+        private static void TriggerInteractAnimation(Player player)
+        {
+            FieldInfo animationField = typeof(Player).GetField("m_zanim", BindingFlags.NonPublic | BindingFlags.Instance);
+            if (animationField == null)
+            {
+                return;
+            }
+
+            ZSyncAnimation animation = animationField.GetValue(player) as ZSyncAnimation;
+            if (animation != null)
+            {
+                animation.SetTrigger("interact");
             }
         }
 
@@ -139,57 +126,32 @@ namespace ConfigurableFire
             {
                 if (!modEnabled.Value) return;
 
-                string fireName = null;
-                string tabName = null;
-                if (__instance.name.Contains("fire_pit")) {
-                    fireName = "fire_pit";
-                    tabName = "01_fire_pit";
-                } else if (__instance.name.Contains("bonfire")) {
-                    fireName = "bonfire";
-                    tabName = "02_bonfire";
-                } else if (__instance.name.Contains("hearth")) {
-                    fireName = "hearth";
-                    tabName = "03_hearth";
-                } else if (__instance.name.Contains("groundtorch")) {
-                    if (__instance.name.Contains("wood")) {
-                        fireName = "wood_torch";
-                        tabName = "04_wood_torch";
-                    } else if (__instance.name.Contains("green")) {
-                        fireName = "green_torch";
-                        tabName = "06_green_torch";
-                    } else {
-                        fireName = "iron_torch";
-                        tabName = "05_iron_torch";
-                    }
-                } else if (__instance.name.Contains("walltorch")) {
-                    fireName = "sconce";
-                    tabName = "07_sconce";
-                } else if (__instance.name.Contains("brazier")) {
-                    fireName = "brazier";
-                    tabName = "08_brazier";
-                }
+                FireConfigProfile profile = FireConfigProfile.Match(__instance.name);
 
-                if (fireName != null && fireName != "")
+                if (profile != null)
                 {
                     ConfigureFuelComponent configureFuelComponent = __instance.gameObject.AddComponent<ConfigureFuelComponent>();
                     if (!allNoFuel.Value)
                     {
-                        context.Config.TryGetEntry<bool>($"{tabName}", $"{fireName}_NoFuel", out fireNoFuel);
+                        context.Config.TryGetEntry<bool>(profile.Section, profile.NoFuelKey, out fireNoFuel);
 
-                        if (!fireNoFuel.Value)
+                        if (fireNoFuel == null || !fireNoFuel.Value)
                         {
-                            context.Config.TryGetEntry<string>($"{tabName}", $"{fireName}_FuelType", out fireFuelType);
-                            context.Config.TryGetEntry<float>($"{tabName}", $"{fireName}_MaxFuel", out fireMaxFuel);
-                            context.Config.TryGetEntry<float>($"{tabName}", $"{fireName}_StartFuel", out fireStartFuel);
-                            context.Config.TryGetEntry<float>($"{tabName}", $"{fireName}_FuelTimeToBurn", out fireFuelTimeToBurn);
+                            context.Config.TryGetEntry<string>(profile.Section, profile.FuelTypeKey, out fireFuelType);
+                            context.Config.TryGetEntry<float>(profile.Section, profile.MaxFuelKey, out fireMaxFuel);
+                            context.Config.TryGetEntry<float>(profile.Section, profile.StartFuelKey, out fireStartFuel);
+                            context.Config.TryGetEntry<float>(profile.Section, profile.FuelTimeToBurnKey, out fireFuelTimeToBurn);
 
-                            GameObject newFuelObject = ZNetScene.instance.GetPrefab(fireFuelType.Value);
-                            if (newFuelObject != null)
+                            if (fireFuelType != null && ZNetScene.instance != null)
                             {
-                                ItemDrop newFuel = newFuelObject.GetComponent<ItemDrop>();
-                                if (newFuel != null && __instance.m_fuelItem != newFuel)
+                                GameObject newFuelObject = ZNetScene.instance.GetPrefab(fireFuelType.Value);
+                                if (newFuelObject != null)
                                 {
-                                    __instance.m_fuelItem = newFuel;
+                                    ItemDrop newFuel = newFuelObject.GetComponent<ItemDrop>();
+                                    if (newFuel != null && __instance.m_fuelItem != newFuel)
+                                    {
+                                        __instance.m_fuelItem = newFuel;
+                                    }
                                 }
                             }
                             if (fireMaxFuel != null && ___m_maxFuel != fireMaxFuel.Value)
@@ -217,7 +179,10 @@ namespace ConfigurableFire
                         configureFuelComponent.SetDoesNotRequireFuel(true);
                     }
                     
-                    configureFuelComponent.SetFuelType(__instance.m_fuelItem.gameObject);
+                    if (__instance.m_fuelItem != null)
+                    {
+                        configureFuelComponent.SetFuelType(__instance.m_fuelItem.gameObject);
+                    }
                     configureFuelComponent.SetStartFuel(___m_startFuel);
 
                     if (extinguishableFires.Value)
@@ -414,7 +379,7 @@ namespace ConfigurableFire
 
             public void Destroy()
             {
-                if (!doesNotRequireFuel)
+                if (!doesNotRequireFuel && fuelType != null)
                 {
                     int count = (int)(currentFuel - startFuel);
                     while (count > 0)

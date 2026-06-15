@@ -11,11 +11,10 @@ using UnityEngine;
 
 namespace MultiFarmDrops
 {
-    [BepInPlugin("goonlou.ValheimMod", "Valheim Mod", "1.0.0")]
-    [BepInProcess("valheim.exe")]
-    public class MultiFarmDrops
+    [BepInPlugin("goonlou.MultiFarmDrops", "Multi Farm Drops", "0.2.0")]
+    public class MultiFarmDrops : BaseUnityPlugin
     {
-        private readonly Harmony harmony = new Harmony("goonlou.ValheimMod");
+        private readonly Harmony harmony = new Harmony("goonlou.MultiFarmDrops");
 
         private void Awake()
         {

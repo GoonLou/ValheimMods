@@ -8,8 +8,7 @@ using UnityEngine;
 
 namespace ValheimMod
 {
-    [BepInPlugin("goonlou.ValheimMod", "Valheim Mod", "1.0.0")]
-    [BepInProcess("valheim.exe")]
+    [BepInPlugin("goonlou.LockPortalTag", "Lock Portal Tag", "0.2.0")]
     public class LockPortalTag : BaseUnityPlugin
     {
         private static readonly bool isDebug = true;
@@ -57,7 +56,7 @@ namespace ValheimMod
         {
             static bool Prefix()
             {
-                if (!Utils.CheckKeyHeld(modKey.Value))
+                if (!LockPortalTagUtils.CheckKeyHeld(modKey.Value))
                 {
                     Dbgl($"lock portal");
                     return true;
